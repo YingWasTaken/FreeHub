@@ -7,6 +7,7 @@
     color: $color-text;
     border: 0;
     border-radius: $border-radius;
+    overscroll-behavior: contain;
 
     &::backdrop {
         background: rgba(0, 0, 0, 0.6);
@@ -25,17 +26,11 @@
 
     .discord-button {
         display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.7rem;
+        width: 100%;
+        min-height: 3.75rem;
         margin-top: 1.5rem;
-        padding: 1.1rem;
         font-size: 1.2rem;
         font-weight: 700;
-        color: $color-text-light;
-        text-decoration: none;
-        background: $color-primary;
-        border-radius: $border-radius;
 
         i {
             font-size: 1.5rem;
@@ -44,8 +39,9 @@
 
     .close-button {
         display: block;
-        margin: 1rem auto 0;
-        padding: 0.3rem 0.8rem;
+        min-height: 2.75rem;
+        margin: 0.5rem auto 0;
+        padding: 0 1rem;
         font: inherit;
         font-size: 0.9rem;
         color: $color-text-muted;
@@ -54,5 +50,9 @@
         cursor: pointer;
         text-decoration: underline;
         text-underline-offset: 3px;
+
+        &:hover {
+            color: $color-text;
+        }
     }
 }

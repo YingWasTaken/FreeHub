@@ -9,6 +9,7 @@ import {
     loadCategory,
     searchAssets,
 } from "../../lib/catalog";
+import useSlashFocus from "../../lib/useSlashFocus";
 
 const VISIBLE_SECTIONS = 10;
 
@@ -18,6 +19,7 @@ export default function CategoryPage() {
     const [params, setParams] = useSearchParams();
     const [assets, setAssets] = useState<SearchableAsset[] | null>(null);
     const [allSections, setAllSections] = useState<boolean>(false);
+    const input = useSlashFocus();
 
     const query = params.get("q") ?? "";
     const section = params.get("section") ?? "";
@@ -66,12 +68,15 @@ export default function CategoryPage() {
         return (
             <section className="category-page">
                 <h1 className="page-title">Category not found</h1>
-                <p>
-                    <Link to="/">Back to all categories</Link>
+                <p className="category-missing">
+                    That page doesn’t exist.{" "}
+                    <Link to="/">Browse all categories</Link> or use the menu.
                 </p>
             </section>
         );
     }
+
+    const filtered = Boolean(query.trim() || section);
 
     // The active section stays visible even when the list is collapsed.
     const shownSections =
@@ -85,24 +90,38 @@ export default function CategoryPage() {
     return (
         <section className="category-page">
             <header className="category-header">
-                <h1 className="page-title">{currentCategory.name}</h1>
+                <h1 className="page-title">
+                    <i className={currentCategory.icon} aria-hidden="true"></i>
+                    {currentCategory.name}
+                </h1>
                 <p>
                     <strong>{formatCount(currentCategory.count)}</strong>{" "}
                     {currentCategory.description}
                 </p>
             </header>
 
-            <input
-                className="field"
-                type="search"
-                value={query}
-                onChange={(event) => updateParam("q", event.target.value)}
-                placeholder={`Filter ${currentCategory.name}...`}
-                aria-label={`Filter ${currentCategory.name}`}
-            />
+            <div className="field-wrap">
+                <input
+                    ref={input}
+                    className="field"
+                    type="search"
+                    name="q"
+                    autoComplete="off"
+                    spellCheck={false}
+                    value={query}
+                    onChange={(event) => updateParam("q", event.target.value)}
+                    placeholder={`Filter ${currentCategory.name}…`}
+                    aria-label={`Filter ${currentCategory.name}`}
+                />
+                <kbd aria-hidden="true">/</kbd>
+            </div>
 
             {sections.length > 1 && (
-                <div className="section-filter" aria-label="Sections">
+                <div
+                    className="section-filter"
+                    role="group"
+                    aria-label="Sections"
+                >
                     <button
                         type="button"
                         className={section ? "" : "active"}
@@ -128,14 +147,31 @@ export default function CategoryPage() {
                             className="section-more"
                             onClick={() => setAllSections(true)}
                         >
-                            {sections.length - shownSections.length} more
+                            {sections.length - shownSections.length} More
                         </button>
                     )}
                 </div>
             )}
 
+            <p className="result-count" role="status">
+                {assets === null
+                    ? "Loading…"
+                    : filtered
+                      ? `Showing ${formatCount(results.length)} of ${formatCount(assets.length)}`
+                      : ""}
+            </p>
+
             {assets && results.length === 0 ? (
-                <p className="empty">Nothing matches that filter.</p>
+                <p className="empty">
+                    Nothing matches that filter. Try another word, or{" "}
+                    <button
+                        type="button"
+                        onClick={() => setParams({}, { replace: true })}
+                    >
+                        clear the filters
+                    </button>
+                    .
+                </p>
             ) : (
                 <ResourceList assets={results} />
             )}

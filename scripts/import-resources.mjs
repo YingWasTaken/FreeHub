@@ -312,7 +312,9 @@ function cleanText(text) {
         .replace(/^[\s|:–—-]+/, "")
         .replace(/[\s|–—-]+$/, "")
         .trim();
-    if (out.length > 220) out = `${out.slice(0, 217).replace(/\s+\S*$/, "")}...`;
+    if (out.length > 220) out = `${out.slice(0, 217).replace(/\s+\S*$/, "")}…`;
+    out = out.replace(/\.\.\.$/, "…");
+    if (out === "…") return "";
     return out ? out[0].toUpperCase() + out.slice(1) : out;
 }
 
@@ -329,7 +331,7 @@ function parseRst(text, source) {
         rows.push({
             title: cleanText(title),
             url: cleanUrl(row[2]),
-            description: cleanText(rest.join(" - ").replace(/\s*\[\.\.\.\]$/, "...")),
+            description: cleanText(rest.join(" - ").replace(/\s*\[\.\.\.\]$/, "…")),
             tags: [],
             category: "datasets",
             section,
@@ -532,6 +534,7 @@ const alive = freeToUse.filter((item) => !status[item.url]?.startsWith("dead"));
 console.log(`${freeToUse.length} free to use, ${freeToUse.length - alive.length} dead links removed`);
 
 const categories = [];
+const picks = [];
 for (const [index, [name, icon, description]] of CATEGORIES.entries()) {
     const items = alive
         .filter((item) => item.category === slug(name))
@@ -552,9 +555,13 @@ for (const [index, [name, icon, description]] of CATEGORIES.entries()) {
         }));
     await writeFile(dbFile(`assets-${slug(name)}.json`), `${JSON.stringify(items, null, 0).replace(/\},\{/g, "},\n{")}\n`);
     categories.push({ id: index + 1, name, icon, description, count: items.length });
+    // The home page opens with the first hand-picked resource of each category.
+    const pick = items.find((item) => item.pick);
+    if (pick) picks.push({ ...pick, category: slug(name) });
     console.log(`  ${name}: ${items.length}`);
 }
 await writeFile(dbFile("categories.json"), `${JSON.stringify(categories, null, 4)}\n`);
+await writeFile(dbFile("picks.json"), `${JSON.stringify(picks, null, 4)}\n`);
 
 const notices = SOURCES.concat(EXTRA_SOURCES).map(
     (s) => `- [${s.name}](${s.url ?? `https://github.com/${s.repo}`}), ${s.license}${s.copyright ? `, ${s.copyright}` : ""}`

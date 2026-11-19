@@ -6,6 +6,11 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-padding-top: 5rem;
+    -webkit-tap-highlight-color: transparent;
+}
+
 body {
     min-height: 100vh;
     background-color: $color-bg;
@@ -15,15 +20,58 @@ body {
     color: $color-text;
 }
 
+a,
+button,
+input {
+    touch-action: manipulation;
+}
+
+h1,
+h2,
+h3 {
+    text-wrap: balance;
+}
+
 :focus-visible {
-    outline: 2px solid $color-accent;
+    outline: 3px solid $color-primary;
     outline-offset: 2px;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 100;
+    padding: 0.7rem 1.1rem;
+    font-weight: 600;
+    color: $color-primary;
+    background: $color-text-light;
+    border: 2px solid $color-primary;
+    border-radius: $border-radius;
+    transform: translateY(-200%);
+
+    &:focus-visible {
+        transform: none;
+    }
 }
 
 .app-main {
     min-height: 100vh;
     margin-left: $sidebar-width;
     padding: 3rem $page-gutter 4rem;
+
+    &:focus {
+        outline: none;
+    }
 
     @media (max-width: $bp-sidebar) {
         min-height: 0;
@@ -40,11 +88,37 @@ body {
     color: $color-primary;
 }
 
+// A search box with the "/" shortcut shown inside it.
+.field-wrap {
+    position: relative;
+    max-width: 720px;
+
+    kbd {
+        position: absolute;
+        top: 50%;
+        right: 0.9rem;
+        padding: 0.05rem 0.45rem;
+        font: inherit;
+        font-size: 0.75rem;
+        color: $color-text-muted;
+        border: 1px solid $color-border;
+        border-radius: 4px;
+        transform: translateY(-50%);
+        pointer-events: none;
+
+        @media (pointer: coarse) {
+            display: none;
+        }
+    }
+}
+
 .field {
     display: block;
     width: 100%;
-    padding: 0.8rem 1rem;
+    min-height: 3rem;
+    padding: 0.7rem 3rem 0.7rem 1rem;
     font: inherit;
+    font-size: 1rem;
     color: $color-text;
     background: $color-bg;
     border: 2px solid $color-primary;
@@ -53,5 +127,48 @@ body {
 
     &::placeholder {
         color: $color-text-muted;
+    }
+
+    &:focus-visible {
+        outline-offset: 0;
+    }
+}
+
+// Solid buttons step on hover and press on click.
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0 1.4rem;
+    font: inherit;
+    font-weight: 600;
+    color: $color-text-light;
+    text-decoration: none;
+    background: $color-primary;
+    border: 0;
+    border-radius: $border-radius;
+    cursor: pointer;
+    transition:
+        transform 120ms ease,
+        background-color 120ms ease;
+
+    &:hover {
+        background: $color-primary-hover;
+        transform: translateY(-1px);
+    }
+
+    &:active {
+        transform: translateY(1px) scale(0.98);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0ms !important;
+        animation-duration: 0ms !important;
     }
 }

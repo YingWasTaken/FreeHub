@@ -5,22 +5,32 @@ import { hostOf } from "../../lib/catalog";
 
 const PAGE_SIZE = 60;
 
+type ListAsset = Pick<
+    SearchableAsset,
+    "id" | "title" | "description" | "url" | "tags" | "categorySlug" | "categoryName"
+>;
+
 type ResourceListProps = {
-    assets: SearchableAsset[];
+    assets: ListAsset[];
     showCategory?: boolean;
+    pageSize?: number;
+    // h2 under a page title, h3 under a section heading.
+    headingLevel?: "h2" | "h3";
 };
 
 export default function ResourceList({
     assets,
     showCategory = false,
+    pageSize = PAGE_SIZE,
+    headingLevel: Heading = "h2",
 }: ResourceListProps) {
-    const [visible, setVisible] = useState<number>(PAGE_SIZE);
+    const [visible, setVisible] = useState<number>(pageSize);
     const sentinel = useRef<HTMLButtonElement>(null);
     const hasMore = visible < assets.length;
 
     useEffect(() => {
-        setVisible(PAGE_SIZE);
-    }, [assets]);
+        setVisible(pageSize);
+    }, [assets, pageSize]);
 
     useEffect(() => {
         const target = sentinel.current;
@@ -29,14 +39,14 @@ export default function ResourceList({
         const observer = new IntersectionObserver(
             ([entry]) => {
                 if (entry.isIntersecting) {
-                    setVisible((count) => count + PAGE_SIZE);
+                    setVisible((count) => count + pageSize);
                 }
             },
             { rootMargin: "600px" }
         );
         observer.observe(target);
         return () => observer.disconnect();
-    }, [hasMore, visible]);
+    }, [hasMore, visible, pageSize]);
 
     return (
         <>
@@ -49,10 +59,20 @@ export default function ResourceList({
                             rel="noopener noreferrer"
                             className="resource"
                         >
-                            <h3>{asset.title}</h3>
+                            <Heading className="resource-title">
+                                {asset.title}
+                                <span className="sr-only">
+                                    {" "}
+                                    (opens in a new tab)
+                                </span>
+                            </Heading>
+                            <i
+                                className="fa-solid fa-arrow-up-right resource-arrow"
+                                aria-hidden="true"
+                            ></i>
                             {asset.description && <p>{asset.description}</p>}
                             <div className="resource-meta">
-                                <span className="resource-host">
+                                <span className="resource-host" translate="no">
                                     {hostOf(asset.url)}
                                 </span>
                                 {showCategory && (
@@ -75,10 +95,10 @@ export default function ResourceList({
                 <button
                     ref={sentinel}
                     type="button"
-                    className="resource-more"
-                    onClick={() => setVisible((count) => count + PAGE_SIZE)}
+                    className="button resource-more"
+                    onClick={() => setVisible((count) => count + pageSize)}
                 >
-                    Show more
+                    Show More
                 </button>
             )}
         </>

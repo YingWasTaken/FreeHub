@@ -9,11 +9,20 @@ import {
     searchAssets,
     totalResources,
 } from "../../lib/catalog";
+import useSlashFocus from "../../lib/useSlashFocus";
+
+// Focusing on load is only useful with a keyboard; on phones it pops the keyboard over the page.
+const finePointer = window.matchMedia("(pointer: fine)").matches;
 
 export default function SearchPage() {
     const [params, setParams] = useSearchParams();
     const [assets, setAssets] = useState<SearchableAsset[] | null>(null);
     const query = params.get("q") ?? "";
+    const input = useSlashFocus();
+
+    useEffect(() => {
+        if (finePointer) input.current?.focus();
+    }, [input]);
 
     useEffect(() => {
         let active = true;
@@ -34,7 +43,10 @@ export default function SearchPage() {
         if (!query.trim()) {
             return `Search across ${formatCount(totalResources)} resources.`;
         }
-        if (!assets) return "Loading...";
+        if (!assets) return "Loading…";
+        if (results.length === 0) {
+            return "No results. Try a shorter or more general word.";
+        }
         const label = results.length === 1 ? "result" : "results";
         return `${formatCount(results.length)} ${label}`;
     };
@@ -42,20 +54,26 @@ export default function SearchPage() {
     return (
         <section className="search-page">
             <h1 className="page-title">Search</h1>
-            <input
-                className="field"
-                type="search"
-                value={query}
-                autoFocus
-                onChange={(event) =>
-                    setParams(
-                        event.target.value ? { q: event.target.value } : {},
-                        { replace: true }
-                    )
-                }
-                placeholder="Search fonts, icons, APIs..."
-                aria-label="Search all resources"
-            />
+            <div className="field-wrap">
+                <input
+                    ref={input}
+                    className="field"
+                    type="search"
+                    name="q"
+                    autoComplete="off"
+                    spellCheck={false}
+                    value={query}
+                    onChange={(event) =>
+                        setParams(
+                            event.target.value ? { q: event.target.value } : {},
+                            { replace: true }
+                        )
+                    }
+                    placeholder="Search fonts, icons, APIs…"
+                    aria-label="Search all resources"
+                />
+                <kbd aria-hidden="true">/</kbd>
+            </div>
             <p className="search-summary" role="status">
                 {summary()}
             </p>

@@ -1,13 +1,16 @@
+@use "../../styles/variables" as *;
+
 .search-page {
     max-width: 1320px;
 
-    .field {
-        max-width: 720px;
+    .field-wrap {
         margin-top: 1rem;
     }
 
     .search-summary {
         margin: 0.8rem 0 1.25rem;
         font-size: 0.9rem;
+        font-variant-numeric: tabular-nums;
+        color: $color-text-muted;
     }
 }

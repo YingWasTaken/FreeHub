@@ -1,0 +1,128 @@
+[
+    {
+        "id": 1,
+        "title": "Adobe Color",
+        "description": "Create palettes, extract themes, and generate gradients from images.",
+        "url": "https://color.adobe.com",
+        "section": "Palettes",
+        "pick": true,
+        "category": "colors"
+    },
+    {
+        "id": 1,
+        "title": "Font Squirrel",
+        "description": "Hand-picked fonts licensed for commercial work.",
+        "url": "https://www.fontsquirrel.com/",
+        "section": "Font libraries",
+        "pick": true,
+        "category": "fonts"
+    },
+    {
+        "id": 1,
+        "title": "Boxicons",
+        "description": "Simple icons crafted for designers and developers.",
+        "url": "https://boxicons.com/",
+        "section": "Icon sets",
+        "pick": true,
+        "category": "icons"
+    },
+    {
+        "id": 1,
+        "title": "Openverse",
+        "description": "Search over 800 million openly licensed images and audio tracks.",
+        "url": "https://openverse.org/",
+        "section": "Search engines",
+        "pick": true,
+        "category": "images"
+    },
+    {
+        "id": 1,
+        "title": "Humaaans",
+        "description": "Mix-and-match illustrations of people.",
+        "url": "https://www.humaaans.com/",
+        "section": "Illustration packs",
+        "pick": true,
+        "category": "illustrations"
+    },
+    {
+        "id": 1,
+        "title": "Coverr",
+        "description": "Free stock video footage.",
+        "url": "https://coverr.co/",
+        "section": "Stock video",
+        "pick": true,
+        "category": "video"
+    },
+    {
+        "id": 1,
+        "title": "Audacity",
+        "description": "Open source audio editor.",
+        "url": "https://www.audacityteam.org/",
+        "section": "Editors",
+        "pick": true,
+        "category": "audio"
+    },
+    {
+        "id": 1,
+        "title": "ambientCG",
+        "description": "CC0 PBR materials, HDRIs, and 3D models.",
+        "url": "https://ambientcg.com/",
+        "section": "Textures & HDRIs",
+        "pick": true,
+        "category": "3d"
+    },
+    {
+        "id": 1,
+        "title": "Bootstrap",
+        "description": "Popular open source front-end toolkit.",
+        "url": "https://getbootstrap.com/",
+        "section": "CSS frameworks",
+        "pick": true,
+        "category": "ui-kits"
+    },
+    {
+        "id": 1,
+        "title": "Behance",
+        "description": "Portfolios and creative projects.",
+        "url": "https://www.behance.net/",
+        "section": "Galleries",
+        "pick": true,
+        "category": "inspiration"
+    },
+    {
+        "id": 1,
+        "title": "Free Public APIs",
+        "description": "Directory of over 450 free public APIs.",
+        "url": "https://www.freepublicapis.com/",
+        "section": "Directories",
+        "pick": true,
+        "category": "apis"
+    },
+    {
+        "id": 1,
+        "title": "CyberChef",
+        "description": "Encode, decode, hash, and analyze data in the browser.",
+        "url": "https://gchq.github.io/CyberChef/",
+        "section": "Developer tools",
+        "pick": true,
+        "category": "tools"
+    },
+    {
+        "id": 1,
+        "title": "Hugging Face",
+        "description": "Open models, datasets, and demos.",
+        "url": "https://huggingface.co/",
+        "section": "Models",
+        "pick": true,
+        "category": "ai"
+    },
+    {
+        "id": 1,
+        "title": "Godot",
+        "description": "Open source 2D and 3D game engine.",
+        "url": "https://godotengine.org/",
+        "section": "Engines and Frameworks",
+        "pick": true,
+        "category": "game-dev"
+    }
+]

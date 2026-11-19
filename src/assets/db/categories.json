@@ -18,7 +18,7 @@
         "name": "Icons",
         "icon": "fa-solid fa-icons",
         "description": "Icon sets, logos, and favicon tools.",
-        "count": 297
+        "count": 301
     },
     {
         "id": 4,
@@ -39,21 +39,21 @@
         "name": "Video",
         "icon": "fa-solid fa-film",
         "description": "Stock footage and video tools.",
-        "count": 1967
+        "count": 1966
     },
     {
         "id": 7,
         "name": "Audio",
         "icon": "fa-solid fa-music",
         "description": "Music, sound effects, and audio tools.",
-        "count": 222
+        "count": 227
     },
     {
         "id": 8,
         "name": "3D",
         "icon": "fa-solid fa-cube",
         "description": "3D models, textures, HDRIs, and software.",
-        "count": 222
+        "count": 198
     },
     {
         "id": 9,
@@ -74,7 +74,7 @@
         "name": "APIs",
         "icon": "fa-solid fa-code",
         "description": "Public APIs for developers.",
-        "count": 2002
+        "count": 2150
     },
     {
         "id": 12,
@@ -88,7 +88,7 @@
         "name": "Datasets",
         "icon": "fa-solid fa-database",
         "description": "Open datasets for research, projects, and practice.",
-        "count": 1020
+        "count": 983
     },
     {
         "id": 14,
@@ -102,6 +102,6 @@
         "name": "Game Dev",
         "icon": "fa-solid fa-gamepad",
         "description": "Engines, assets, and tools for making games.",
-        "count": 307
+        "count": 326
     }
 ]

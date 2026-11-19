@@ -5,7 +5,7 @@
 
     .hero {
         max-width: 720px;
-        margin-bottom: 3rem;
+        margin-bottom: 3.5rem;
 
         p {
             margin-top: 1rem;
@@ -18,22 +18,32 @@
             margin-top: 1.5rem;
         }
 
-        button {
-            flex-shrink: 0;
-            padding: 0 1.4rem;
-            font: inherit;
-            font-weight: 600;
-            color: $color-text-light;
-            background: $color-primary;
-            border: 0;
-            border-radius: $border-radius;
-            cursor: pointer;
+        .field-wrap {
+            flex: 1;
         }
+
+        .button {
+            flex-shrink: 0;
+        }
+    }
+
+    .home-heading {
+        margin-bottom: 1rem;
+        font-size: 1.4rem;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+        color: $color-primary;
+    }
+
+    .home-lead {
+        margin: -0.6rem 0 1rem;
+        color: $color-text-muted;
     }
 
     .category-index {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+        margin-bottom: 3.5rem;
         padding: 0 1px 1px 0;
         list-style: none;
 
@@ -52,28 +62,42 @@
             color: $color-text;
             text-decoration: none;
             border: 1px solid $color-border;
+            transition:
+                background-color 120ms ease,
+                border-color 120ms ease,
+                color 120ms ease;
 
             &:hover,
             &:focus-visible {
-                position: relative;
                 z-index: 1;
                 color: $color-text-light;
                 background: $color-primary;
                 border-color: $color-primary;
 
-                h2,
+                h3,
                 strong {
                     color: $color-text-light;
                 }
             }
+
+            &:focus-visible {
+                outline-color: $color-text;
+            }
         }
 
-        h2 {
+        h3 {
+            display: flex;
+            align-items: baseline;
+            gap: 0.55rem;
             font-size: 1.25rem;
             font-weight: 800;
             line-height: 1.3;
             letter-spacing: -0.01em;
             color: $color-primary;
+
+            i {
+                font-size: 0.95rem;
+            }
         }
 
         strong {
@@ -92,9 +116,21 @@
     }
 
     .home-licenses {
-        display: inline-block;
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.75rem;
         margin-top: 2rem;
         font-size: 0.75rem;
         color: $color-text-muted;
+
+        &:hover {
+            color: $color-text;
+        }
+    }
+
+    @media (max-width: 520px) {
+        .hero form {
+            flex-direction: column;
+        }
     }
 }

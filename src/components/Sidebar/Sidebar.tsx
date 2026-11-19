@@ -16,7 +16,12 @@ export default function Sidebar(): ReactElement {
     return (
         <aside className={`sidebar ${menuOpen ? "open" : ""}`}>
             <div className="sidebar-top">
-                <Link to="/" className="sidebar-logo" aria-label="FreeHub home">
+                <Link
+                    to="/"
+                    className="sidebar-logo"
+                    aria-label="FreeHub home"
+                    translate="no"
+                >
                     Free<span>hub</span>
                 </Link>
                 <button
@@ -28,6 +33,7 @@ export default function Sidebar(): ReactElement {
                 >
                     <i
                         className={`fa-solid ${menuOpen ? "fa-xmark" : "fa-bars"}`}
+                        aria-hidden="true"
                     ></i>
                     {menuOpen ? "Close" : "Menu"}
                 </button>
@@ -36,8 +42,11 @@ export default function Sidebar(): ReactElement {
             <div className="sidebar-menu" id="sidebar-menu">
                 <nav aria-label="Categories">
                     <NavLink to="/search" className="sidebar-link">
-                        <i className="fa-solid fa-magnifying-glass"></i>
-                        <span>Search everything</span>
+                        <i
+                            className="fa-solid fa-magnifying-glass"
+                            aria-hidden="true"
+                        ></i>
+                        <span>Search Everything</span>
                     </NavLink>
                     {categories.map((category) => (
                         <NavLink
@@ -45,7 +54,7 @@ export default function Sidebar(): ReactElement {
                             to={`/${categorySlug(category.name)}`}
                             className="sidebar-link"
                         >
-                            <i className={category.icon}></i>
+                            <i className={category.icon} aria-hidden="true"></i>
                             <span>{category.name}</span>
                             <small>{formatCount(category.count)}</small>
                         </NavLink>
@@ -60,6 +69,7 @@ export default function Sidebar(): ReactElement {
                         rel="noopener noreferrer"
                     >
                         Discord
+                        <span className="sr-only"> (opens in a new tab)</span>
                     </a>
                 </div>
             </div>

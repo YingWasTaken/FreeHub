@@ -27,8 +27,11 @@ export default function App() {
     return (
         <Router>
             <ScrollToTop />
+            <a className="skip-link" href="#content">
+                Skip to Content
+            </a>
             <Sidebar />
-            <main className="app-main">
+            <main className="app-main" id="content" tabIndex={-1}>
                 <Routes>
                     <Route path="/" element={<Home />} />
                     <Route path="/search" element={<SearchPage />} />
