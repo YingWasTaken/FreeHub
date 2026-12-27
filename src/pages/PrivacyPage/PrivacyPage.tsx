@@ -26,8 +26,8 @@ export default function PrivacyPage() {
             <p>
                 Searches and filters run in your browser. What you type is added
                 to the page address so you can share or bookmark the results. If
-                you reload or open one of those addresses, our hosting provider
-                receives it like any other page request.
+                you reload or open one of those addresses, our hosting provider,
+                Vercel, receives it like any other page request.
             </p>
 
             <h2>Cookies and Local Storage</h2>
@@ -57,8 +57,11 @@ export default function PrivacyPage() {
                     </ExternalLink>
                 </li>
                 <li>
-                    <strong>Our hosting provider</strong> serves the pages and
-                    may keep technical logs for security.
+                    <strong>Vercel</strong> hosts the site and may keep
+                    technical logs for security.{" "}
+                    <ExternalLink href="https://vercel.com/legal/privacy-policy">
+                        Vercel privacy policy
+                    </ExternalLink>
                 </li>
             </ul>
 
