@@ -71,6 +71,7 @@ export default function Sidebar(): ReactElement {
                         Discord
                         <span className="sr-only"> (opens in a new tab)</span>
                     </a>
+                    <Link to="/privacy">Privacy</Link>
                 </div>
             </div>
         </aside>

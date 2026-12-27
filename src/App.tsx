@@ -11,6 +11,7 @@ import {
 import Home from "./pages/Home/Home";
 import CategoryPage from "./pages/CategoryPage/CategoryPage";
 import SearchPage from "./pages/SearchPage/SearchPage";
+import PrivacyPage from "./pages/PrivacyPage/PrivacyPage";
 import Sidebar from "./components/Sidebar/Sidebar";
 
 function ScrollToTop() {
@@ -35,7 +36,8 @@ export default function App() {
                 <Routes>
                     <Route path="/" element={<Home />} />
                     <Route path="/search" element={<SearchPage />} />
-                    <Route path="/:category" element={<CategoryPage />} />
+                    <Route path="/privacy" element={<PrivacyPage />} />
+                    <Route path="/:category"element={<CategoryPage />} />
                 </Routes>
             </main>
         </Router>
